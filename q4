@@ -1,0 +1,70 @@
+#include <stdio.h>
+
+#define MAX 20
+#define INF 9999
+
+int main() {
+    int n;
+    int cost[MAX][MAX];
+    int dist[MAX];
+    int visited[MAX];
+    int i, j, src;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix (0 if no edge, positive weight otherwise):\n");
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", &cost[i][j]);
+            if (i != j && cost[i][j] == 0)
+                cost[i][j] = INF;
+        }
+    }
+
+    printf("Enter source vertex (0 to %d): ", n - 1);
+    scanf("%d", &src);
+
+   
+    for (i = 0; i < n; i++) {
+        dist[i] = cost[src][i];
+        visited[i] = 0;
+    }
+    dist[src] = 0;
+    visited[src] = 1;
+
+    // Dijkstra
+    for (int count = 1; count < n - 1; count++) {
+        int min = INF;
+        int u = -1;
+
+        
+        for (i = 0; i < n; i++) {
+            if (!visited[i] && dist[i] < min) {
+                min = dist[i];
+                u = i;
+            }
+        }
+
+
+        if (u == -1) break; 
+        visited[u] = 1;
+
+        
+        for (j = 0; j < n; j++) {
+            if (!visited[j] && cost[u][j] != INF && dist[u] + cost[u][j] < dist[j]) {
+                dist[j] = dist[u] + cost[u][j];
+            }
+        }
+    }
+
+    printf("Shortest distance from source %d to all vertices:\n", src);
+    for (i = 0; i < n; i++) {
+        if (dist[i] == INF)
+            printf("Vertex %d: INF (unreachable)\n", i);
+        else
+            printf("Vertex %d: %d\n", i, dist[i]);
+    }
+
+    return 0;
+}
